@@ -1,0 +1,95 @@
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Comic Sans MS', sans-serif;
+    background-color: #b2ebf2;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    user-select: none;
+}
+
+#game-container {
+    position: relative;
+    width: 95vw;
+    height: 95vh;
+    border: 10px solid #00838f;
+    background-color: #ffffff;
+    border-radius: 40px;
+    box-shadow: 0 15px 50px rgba(0,0,0,0.3);
+}
+
+h1 {
+    text-align: center;
+    color: #007c91;
+    margin-top: 20px;
+    font-size: 3.5rem;
+    pointer-events: none;
+}
+
+/* ESTANQUES CON BORDES REFORZADOS */
+.tank {
+    position: absolute;
+    width: 220px;
+    height: 220px;
+    border-radius: 30px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: 900;
+    color: white;
+    font-size: 2rem;
+    box-shadow: 0 8px 15px rgba(0,0,0,0.2);
+    border: 8px solid rgba(0,0,0,0.1);
+}
+
+.top-left { top: 25px; left: 25px; background-color: #FFEB3B; border-color: #FBC02D; color: #7F6E00; }
+.top-right { top: 25px; right: 25px; background-color: #2196F3; border-color: #1976D2; }
+.bottom-left { bottom: 25px; left: 25px; background-color: #F44336; border-color: #D32F2F; }
+.bottom-right { bottom: 25px; right: 25px; background-color: #4CAF50; border-color: #388E3C; }
+
+/* DELFINES CON BORDE INTENSO Y RESPLANDOR */
+.dolphin {
+    position: absolute;
+    width: 120px;
+    height: 120px;
+    cursor: grab;
+    font-size: 100px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 10;
+    transition: transform 0.1s ease, left 0.5s ease-out, top 0.5s ease-out, opacity 0.3s ease;
+}
+
+/* Colores con doble filtro para mayor nitidez */
+.dolphin.yellow { 
+    color: #FFEB3B; 
+    filter: drop-shadow(0 0 10px #FBC02D) drop-shadow(0 0 2px #7F6E00);
+}
+.dolphin.blue { 
+    color: #2196F3; 
+    filter: drop-shadow(0 0 10px #1976D2) drop-shadow(0 0 2px #0D47A1);
+}
+.dolphin.red { 
+    color: #F44336; 
+    filter: drop-shadow(0 0 10px #D32F2F) drop-shadow(0 0 2px #B71C1C);
+}
+.dolphin.green { 
+    color: #4CAF50; 
+    filter: drop-shadow(0 0 10px #388E3C) drop-shadow(0 0 2px #1B5E20);
+}
+
+.dolphin.dragging {
+    cursor: grabbing;
+    transform: scale(1.4);
+    z-index: 100;
+}
+
+.dolphin.submerge {
+    transform: scale(0);
+    opacity: 0;
+    transition: transform 0.4s ease-in, opacity 0.3s ease-in;
+}
